@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Practice: Privacy & Digital Age Vocabulary</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #e9f0fc 0%, #d9e4f0 100%);
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 2rem 1rem;
+            color: #102a43;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(1px);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* header section */
+        .scenario-header {
+            background: #0b2b3b;
+            padding: 1.6rem 2rem;
+            color: white;
+        }
+
+        .scenario-header h1 {
+            font-size: 1.9rem;
+            letter-spacing: -0.3px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .scenario-header h1 small {
+            font-size: 0.85rem;
+            font-weight: 400;
+            background: #2c5a6e;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+        }
+
+        .scenario-text {
+            background: #fef9e8;
+            padding: 1.5rem 2rem;
+            border-left: 6px solid #f4a261;
+            margin: 1.2rem 1.5rem;
+            border-radius: 28px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+            font-size: 1rem;
+            line-height: 1.45;
+            color: #2d3e50;
+        }
+
+        .scenario-text p {
+            margin-bottom: 0.75rem;
+        }
+
+        .vocab-card {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin: 0.8rem 1.5rem 1.2rem 1.5rem;
+            border-bottom: 1px solid #cbdbe2;
+            padding-bottom: 1rem;
+        }
+
+        .vocab-tag {
+            background: #e9ecef;
+            padding: 0.3rem 0.9rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #2c3e66;
+            font-family: monospace;
+        }
+
+        .connector-badge {
+            background: #d4e0f0;
+            color: #1e466e;
+            border-left: 3px solid #3b82f6;
+        }
+
+        .quiz-area {
+            padding: 0.5rem 2rem 2.5rem 2rem;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 1.5rem;
+            margin-bottom: 2rem;
+            padding: 1.3rem 1.8rem;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s;
+            border: 1px solid #e2edf7;
+        }
+
+        .question-text {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 1.2rem;
+            background: #f8fafc;
+            padding: 0.5rem 0.8rem;
+            border-radius: 1rem;
+            color: #0f3a5c;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #fdfdfd;
+            padding: 0.7rem 1rem;
+            border-radius: 60px;
+            border: 1px solid #cfdfed;
+            cursor: pointer;
+            transition: 0.1s linear;
+        }
+
+        .option:hover {
+            background: #eef4ff;
+            border-color: #7f9fbb;
+        }
+
+        input[type="radio"] {
+            accent-color: #2c7da0;
+            width: 1.1rem;
+            height: 1.1rem;
+            margin-left: 0.2rem;
+            cursor: pointer;
+        }
+
+        .option label {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #1f496e;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .feedback {
+            margin-top: 12px;
+            font-size: 0.9rem;
+            padding: 0.5rem 0.9rem;
+            border-radius: 50px;
+            background: #f1f5f9;
+            display: inline-block;
+            width: auto;
+        }
+
+        .correct-feedback {
+            color: #0f5c3b;
+            background: #e0f2e9;
+            border-left: 4px solid #2b9348;
+            padding: 0.5rem 1rem;
+        }
+
+        .wrong-feedback {
+            color: #b13e3e;
+            background: #ffe6e5;
+            border-left: 4px solid #e76f51;
+        }
+
+        button {
+            background: #2c7da0;
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 0.5rem;
+            margin-right: 1rem;
+            border: 1px solid #1f5e7a;
+        }
+
+        button:hover {
+            background: #1f5e7a;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .reset-btn {
+            background: #5f7f9e;
+        }
+
+        .reset-btn:hover {
+            background: #3f627f;
+        }
+
+        .score-area {
+            background: #e2eaf5;
+            border-radius: 2rem;
+            padding: 1rem 2rem;
+            margin-top: 1.8rem;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .score-number {
+            background: #102a43;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        hr {
+            margin: 0.5rem 0 1rem;
+            border-color: #cad6e3;
+        }
+
+        footer {
+            font-size: 0.75rem;
+            text-align: center;
+            padding: 1rem;
+            background: #f1f6fb;
+            color: #4b6f8c;
+            border-top: 1px solid #ced9e8;
+        }
+
+        @media (max-width: 650px) {
+            .quiz-area {
+                padding: 0.5rem 1rem 2rem 1rem;
+            }
+            .question-card {
+                padding: 1rem;
+            }
+            .scenario-header h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="scenario-header">
+        <h1>📱 Living in a World Without Privacy 
+            <small>Scenario 4 · Digital age debate</small>
+        </h1>
+        <p style="margin-top: 10px; opacity: 0.85;">Practice vocabulary &amp; connectors from the lesson</p>
+    </div>
+
+    <div class="scenario-text">
+        <p>📖 <strong>Scenario reminder:</strong> Many people accept <strong>terms and conditions</strong> without reading. As a result, companies <strong>collect data</strong> about habits, interests, locations. In the <strong>digital age</strong>, smartphones and algorithms <strong>monitor behavior</strong>. Critics say we <strong>sacrifice</strong> privacy for <strong>convenience</strong>. <strong>Surveillance</strong> is everywhere. <em>However</em>, others argue we share info voluntarily. <strong>Even though</strong> tech helps, privacy may be gone.</p>
+    </div>
+
+    <div class="vocab-card">
+        <span class="vocab-tag">📌 terms and conditions</span>
+        <span class="vocab-tag">📊 collect data</span>
+        <span class="vocab-tag">💻 digital age</span>
+        <span class="vocab-tag">👀 monitor behavior</span>
+        <span class="vocab-tag">🛰️ surveillance</span>
+        <span class="vocab-tag">⚖️ sacrifice</span>
+        <span class="vocab-tag">☕ convenience</span>
+        <span class="vocab-tag connector-badge">🔗 As a result</span>
+        <span class="vocab-tag connector-badge">🔗 Even though</span>
+        <span class="vocab-tag connector-badge">🔗 However</span>
+        <span class="vocab-tag">📋 procedures</span>
+        <span class="vocab-tag">📅 nowadays</span>
+    </div>
+
+    <div class="quiz-area">
+        <form id="quizForm">
+            <!-- Question 1: vocabulary - collect data -->
+            <div class="question-card" data-id="0">
+                <div class="question-text">1️⃣ When companies track your location, search history, and shopping habits, they ______________.</div>
+                <div class="options">
+                    <div class="option" data-opt="0">
+                        <input type="radio" name="q0" value="A" id="q0_a">
+                        <label for="q0_a">sacrifice privacy</label>
+                    </div>
+                    <div class="option" data-opt="1">
+                        <input type="radio" name="q0" value="B" id="q0_b">
+                        <label for="q0_b">collect data</label>
+                    </div>
+                    <div class="option" data-opt="2">
+                        <input type="radio" name="q0" value="C" id="q0_c">
+                        <label for="q0_c">monitor behavior (but best match for 'companies gathering info')</label>
+                    </div>
+                    <div class="option" data-opt="3">
+                        <input type="radio" name="q0" value="D" id="q0_d">
+                        <label for="q0_d">accept terms and conditions</label>
+                    </div>
+                </div>
+                <div class="feedback" id="fb0"></div>
+            </div>
+
+            <!-- Question 2: connector "As a result" -->
+            <div class="question-card" data-id="1">
+                <div class="question-text">2️⃣ People rarely read privacy policies. __________, companies obtain enormous amounts of personal information.</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q1" value="A" id="q1_a"><label for="q1_a">However</label></div>
+                    <div class="option"><input type="radio" name="q1" value="B" id="q1_b"><label for="q1_b">Even though</label></div>
+                    <div class="option"><input type="radio" name="q1" value="C" id="q1_c"><label for="q1_c">As a result</label></div>
+                    <div class="option"><input type="radio" name="q1" value="D" id="q1_d"><label for="q1_d">Nowadays</label></div>
+                </div>
+                <div class="feedback" id="fb1"></div>
+            </div>
+
+            <!-- Question 3: surveillance vs convenience trade-off -->
+            <div class="question-card" data-id="2">
+                <div class="question-text">3️⃣ Many experts believe society __________ privacy in exchange for comfort and entertainment offered by smart devices.</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q2" value="A" id="q2_a"><label for="q2_a">monitors</label></div>
+                    <div class="option"><input type="radio" name="q2" value="B" id="q2_b"><label for="q2_b">sacrifices</label></div>
+                    <div class="option"><input type="radio" name="q2" value="C" id="q2_c"><label for="q2_c">collects data on</label></div>
+                    <div class="option"><input type="radio" name="q2" value="D" id="q2_d"><label for="q2_d">surveils</label></div>
+                </div>
+                <div class="feedback" id="fb2"></div>
+            </div>
+
+            <!-- Question 4: term "digital age" -->
+            <div class="question-card" data-id="3">
+                <div class="question-text">4️⃣ We live in the ______________, where algorithms constantly track online behavior and location data.</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q3" value="A" id="q3_a"><label for="q3_a">surveillance era</label></div>
+                    <div class="option"><input type="radio" name="q3" value="B" id="q3_b"><label for="q3_b">digital age</label></div>
+                    <div class="option"><input type="radio" name="q3" value="C" id="q3_c"><label for="q3_c">procedures world</label></div>
+                    <div class="option"><input type="radio" name="q3" value="D" id="q3_d"><label for="q3_d">terms and conditions</label></div>
+                </div>
+                <div class="feedback" id="fb3"></div>
+            </div>
+
+            <!-- Question 5: Even though + convenience  -->
+            <div class="question-card" data-id="4">
+                <div class="question-text">5️⃣ ______________ smartphones make daily life easier, they also enable constant monitoring of our habits.</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q4" value="A" id="q4_a"><label for="q4_a">As a result</label></div>
+                    <div class="option"><input type="radio" name="q4" value="B" id="q4_b"><label for="q4_b">However</label></div>
+                    <div class="option"><input type="radio" name="q4" value="C" id="q4_c"><label for="q4_c">Even though</label></div>
+                    <div class="option"><input type="radio" name="q4" value="D" id="q4_d"><label for="q4_d">Nowadays</label></div>
+                </div>
+                <div class="feedback" id="fb4"></div>
+            </div>
+
+            <!-- Question 6: "monitor behavior" definition -->
+            <div class="question-card" data-id="5">
+                <div class="question-text">6️⃣ Which phrase BEST matches the idea of "smartphones, cameras and algorithms constantly watching what people do"?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q5" value="A" id="q5_a"><label for="q5_a">collect data</label></div>
+                    <div class="option"><input type="radio" name="q5" value="B" id="q5_b"><label for="q5_b">monitor behavior</label></div>
+                    <div class="option"><input type="radio" name="q5" value="C" id="q5_c"><label for="q5_c">sacrifice privacy</label></div>
+                    <div class="option"><input type="radio" name="q5" value="D" id="q5_d"><label for="q5_d">surveillance procedures</label></div>
+                </div>
+                <div class="feedback" id="fb5"></div>
+            </div>
+
+            <!-- Question 7: Using connector "However" -->
+            <div class="question-card" data-id="6">
+                <div class="question-text">7️⃣ Some people accept tracking in exchange for free services. __________, others argue that this is an unfair trade and companies should ask for consent.</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q6" value="A" id="q6_a"><label for="q6_a">However</label></div>
+                    <div class="option"><input type="radio" name="q6" value="B" id="q6_b"><label for="q6_b">As a result</label></div>
+                    <div class="option"><input type="radio" name="q6" value="C" id="q6_c"><label for="q6_c">Even though</label></div>
+                    <div class="option"><input type="radio" name="q6" value="D" id="q6_d"><label for="q6_d">Nowadays</label></div>
+                </div>
+                <div class="feedback" id="fb6"></div>
+            </div>
+
+            <!-- Question 8: "surveillance" context -->
+            <div class="question-card" data-id="7">
+                <div class="question-text">8️⃣ The widespread use of security cameras and online tracking creates a feeling of constant ______________.</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q7" value="A" id="q7_a"><label for="q7_a">convenience</label></div>
+                    <div class="option"><input type="radio" name="q7" value="B" id="q7_b"><label for="q7_b">digital age</label></div>
+                    <div class="option"><input type="radio" name="q7" value="C" id="q7_c"><label for="q7_c">surveillance</label></div>
+                    <div class="option"><input type="radio" name="q7" value="D" id="q7_d"><label for="q7_d">procedures</label></div>
+                </div>
+                <div class="feedback" id="fb7"></div>
+            </div>
+
+            <!-- Question 9: "Nowadays" structure -->
+            <div class="question-card" data-id="8">
+                <div class="question-text">9️⃣ Choose the option that correctly completes: "______________, many individuals share personal moments on social media without realizing long-term consequences."</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q8" value="A" id="q8_a"><label for="q8_a">However</label></div>
+                    <div class="option"><input type="radio" name="q8" value="B" id="q8_b"><label for="q8_b">Nowadays</label></div>
+                    <div class="option"><input type="radio" name="q8" value="C" id="q8_c"><label for="q8_c">As a result</label></div>
+                    <div class="option"><input type="radio" name="q8" value="D" id="q8_d"><label for="q8_d">Even though</label></div>
+                </div>
+                <div class="feedback" id="fb8"></div>
+            </div>
+
+            <!-- Question 10: sacrifice vs convenience link -->
+            <div class="question-card" data-id="9">
+                <div class="question-text">🔟 "People often give up their private information to get quick access and easy services." This describes the trade-off between privacy and ______________.</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q9" value="A" id="q9_a"><label for="q9_a">surveillance</label></div>
+                    <div class="option"><input type="radio" name="q9" value="B" id="q9_b"><label for="q9_b">convenience</label></div>
+                    <div class="option"><input type="radio" name="q9" value="C" id="q9_c"><label for="q9_c">procedures</label></div>
+                    <div class="option"><input type="radio" name="q9" value="D" id="q9_d"><label for="q9_d">digital age</label></div>
+                </div>
+                <div class="feedback" id="fb9"></div>
+            </div>
+        </form>
+
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 5px;">
+            <button type="button" id="checkBtn">✅ Check answers</button>
+            <button type="button" id="resetBtn" class="reset-btn">⟳ Reset all</button>
+        </div>
+
+        <div class="score-area" id="scoreArea">
+            <span>📊 Your score</span>
+            <span class="score-number" id="scoreValue">0 / 10</span>
+            <span id="scoreMessage" style="font-size: 0.9rem; font-weight: normal;">✨ Choose answers & check</span>
+        </div>
+    </div>
+    <footer>
+        📚 Vocabulary from "Living in a World Without Privacy" — connectors, key terms, and central ideas. 
+        Practice terms: surveillance · sacrifice · collect data · monitor behavior · digital age · convenience
+    </footer>
+</div>
+
+<script>
+    // Answer key: for each question 0..9 (correct value letter)
+    const correctAnswers = {
+        q0: "B",   // collect data (most direct)
+        q1: "C",   // As a result
+        q2: "B",   // sacrifices
+        q3: "B",   // digital age
+        q4: "C",   // Even though
+        q5: "B",   // monitor behavior
+        q6: "A",   // However
+        q7: "C",   // surveillance
+        q8: "B",   // Nowadays
+        q9: "B"    // convenience
+    };
+
+    // mapping for additional feedback messages (optional)
+    const explanations = {
+        q0: "✅ Correct! 'Collect data' means gathering personal information like location and habits.",
+        q1: "✅ Right! 'As a result' shows the consequence of not reading policies.",
+        q2: "✅ Perfect! To 'sacrifice' privacy means to give it up for something else (convenience).",
+        q3: "✅ Yes! 'Digital age' refers to our current era of computers and internet.",
+        q4: "✅ Correct! 'Even though' introduces a contrast (convenience vs monitoring).",
+        q5: "✅ Exactly! 'Monitor behavior' means watching people's actions continuously.",
+        q6: "✅ Good! 'However' introduces an opposing viewpoint.",
+        q7: "✅ Right! 'Surveillance' is close observation, especially for control.",
+        q8: "✅ Excellent! 'Nowadays' means in current times, fitting the context.",
+        q9: "✅ Yes! 'Convenience' refers to ease and comfort, which people trade for privacy."
+    };
+    
+    const wrongMessages = {
+        q0: "❌ Not quite. Companies that track habits are collecting data. 'Collect data' is the best answer.",
+        q1: "❌ The correct connector for cause-effect here is 'As a result'.",
+        q2: "❌ The word needed is 'sacrifices' — giving up privacy for comfort.",
+        q3: "❌ The term from the text is 'digital age'.",
+        q4: "❌ The contrast connector is 'Even though' (despite convenience, monitoring occurs).",
+        q5: "❌ The phrase for constant watching is 'monitor behavior'.",
+        q6: "❌ To show contrast with previous statement, use 'However'.",
+        q7: "❌ Cameras + tracking create 'surveillance'.",
+        q8: "❌ The time expression used in modern contexts is 'Nowadays'.",
+        q9: "❌ The benefit people get in exchange for data is 'convenience'."
+    };
+
+    function evaluateAll() {
+        let totalCorrect = 0;
+        for (let i = 0; i <= 9; i++) {
+            const qName = `q${i}`;
+            const selectedRadio = document.querySelector(`input[name="${qName}"]:checked`);
+            const fbDiv = document.getElementById(`fb${i}`);
+            if (selectedRadio) {
+                const userValue = selectedRadio.value;
+                const isCorrect = (correctAnswers[qName] === userValue);
+                if (isCorrect) {
+                    totalCorrect++;
+                    if (fbDiv) {
+                        fbDiv.innerHTML = `<span class="correct-feedback">${explanations[qName] || "✔️ Correct!"}</span>`;
+                        fbDiv.classList.add("correct-feedback");
+                        fbDiv.classList.remove("wrong-feedback");
+                    }
+                } else {
+                    if (fbDiv) {
+                        fbDiv.innerHTML = `<span class="wrong-feedback">${wrongMessages[qName] || "❌ Incorrect. Review the vocabulary."}</span>`;
+                        fbDiv.classList.add("wrong-feedback");
+                        fbDiv.classList.remove("correct-feedback");
+                    }
+                }
+            } else {
+                // not answered
+                if (fbDiv) {
+                    fbDiv.innerHTML = `<span style="color:#b45f2b;">⚠️ Not answered yet.</span>`;
+                    fbDiv.classList.remove("correct-feedback", "wrong-feedback");
+                }
+            }
+        }
+        // update score display
+        const scoreSpan = document.getElementById("scoreValue");
+        const scoreMsgSpan = document.getElementById("scoreMessage");
+        scoreSpan.innerText = `${totalCorrect} / 10`;
+        if (totalCorrect === 10) {
+            scoreMsgSpan.innerHTML = "🏆 Perfect! You master privacy vocabulary!";
+        } else if (totalCorrect >= 7) {
+            scoreMsgSpan.innerHTML = "👍 Good job! Review the missed ones to improve.";
+        } else if (totalCorrect >= 4) {
+            scoreMsgSpan.innerHTML = "📖 Not bad! Study the connectors and key terms again.";
+        } else {
+            scoreMsgSpan.innerHTML = "🔄 Keep practicing! Focus on the vocabulary list.";
+        }
+    }
+
+    function resetQuiz() {
+        // clear all radio selections
+        const allRadios = document.querySelectorAll('input[type="radio"]');
+        allRadios.forEach(radio => radio.checked = false);
+        // clear all feedback divs
+        for (let i = 0; i <= 9; i++) {
+            const fbDiv = document.getElementById(`fb${i}`);
+            if (fbDiv) {
+                fbDiv.innerHTML = "";
+                fbDiv.classList.remove("correct-feedback", "wrong-feedback");
+            }
+        }
+        // reset score area
+        document.getElementById("scoreValue").innerText = "0 / 10";
+        document.getElementById("scoreMessage").innerHTML = "✨ Choose answers & check";
+    }
+
+    // attach event listeners
+    document.getElementById("checkBtn").addEventListener("click", evaluateAll);
+    document.getElementById("resetBtn").addEventListener("click", resetQuiz);
+
+    // Optional: add small effect to allow interactive style for option rows
+    const optionDivs = document.querySelectorAll('.option');
+    optionDivs.forEach(opt => {
+        opt.addEventListener('click', function(e) {
+            const radio = this.querySelector('input[type="radio"]');
+            if (radio && !radio.checked) {
+                radio.checked = true;
+                // optional: not auto-evaluate, but user can check later
+            }
+        });
+    });
+</script>
+</body>
+</html>
